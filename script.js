@@ -99,7 +99,7 @@
     var sy = window.scrollY;
     shapes.forEach(function (s) {
       var off = s.el.parentElement.getBoundingClientRect().top;
-      s.el.style.transform = "translate3d(" + (tx * 40 * (s.speed > 0 ? 1 : -1)) + "px," + (ty * 30 + off * s.speed * 0.12) + "px,0)";
+      s.el.style.transform = "translate3d(0," + (ty * 20 + off * s.speed * 0.1) + "px,0)";
     });
     requestAnimationFrame(loop);
   })();
