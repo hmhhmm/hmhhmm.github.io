@@ -5,12 +5,6 @@
 
   $("#year").textContent = new Date().getFullYear();
 
-  // Live clock (Kuala Lumpur)
-  var clock = $("#clock");
-  var fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kuala_Lumpur", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
-  function tick() { clock.textContent = fmt.format(new Date()).replace(/:/g, " : "); }
-  tick(); setInterval(tick, 1000);
-
   // Menu overlay
   var btn = $("#menuBtn");
   function setMenu(open) {
@@ -53,56 +47,7 @@
   }, { threshold: 0.5 });
   $$("[data-count]").forEach(function (el) { co.observe(el); });
 
-  // Chrome 3D shapes drawn as SVG
-  function flower() {
-    var p = "";
-    for (var i = 0; i < 12; i++) {
-      p += '<g transform="rotate(' + (i * 30) + ')">' +
-        '<ellipse cx="0" cy="-54" rx="17" ry="46" fill="url(#chrome)" stroke="url(#irid)" stroke-width="1.2"/>' +
-        '<ellipse cx="-5" cy="-62" rx="3.5" ry="26" fill="#bfffb0" opacity=".4" filter="url(#soft)"/>' +
-        '<ellipse cx="7" cy="-40" rx="2.5" ry="14" fill="#8dffb0" opacity=".25" filter="url(#soft)"/></g>';
-    }
-    return '<svg viewBox="-100 -100 200 200" aria-hidden="true"><defs>' + defs() + '</defs><g class="spin">' + p + '</g></svg>';
-  }
-  function rings() {
-    var p = "";
-    for (var i = 0; i < 3; i++) {
-      var y = (i - 1) * 24;
-      p += '<g transform="translate(0 ' + y + ')">' +
-        '<ellipse cx="0" cy="0" rx="62" ry="40" fill="none" stroke="url(#chromeR)" stroke-width="15"/>' +
-        '<ellipse cx="0" cy="0" rx="62" ry="40" fill="none" stroke="url(#irid)" stroke-width="2" opacity=".8"/>' +
-        '<ellipse cx="-20" cy="-30" rx="26" ry="3.5" fill="#fff" opacity=".6" filter="url(#soft)"/></g>';
-    }
-    return '<svg viewBox="-100 -100 200 200" aria-hidden="true"><defs>' + defs() + '</defs><g transform="rotate(-24)"><g class="spin">' + p + '</g></g></svg>';
-  }
-  var uid = 0;
-  function defs() {
-    return '<linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#050805"/><stop offset=".28" stop-color="#1f3b1f"/><stop offset=".48" stop-color="#6fcf5f"/><stop offset=".68" stop-color="#16291a"/><stop offset="1" stop-color="#050805"/></linearGradient>' +
-      '<linearGradient id="chromeR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c8a42"/><stop offset=".3" stop-color="#0f1e11"/><stop offset=".55" stop-color="#7fe06c"/><stop offset=".8" stop-color="#14261a"/><stop offset="1" stop-color="#3f7a39"/></linearGradient>' +
-      '<linearGradient id="irid" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2bf20f"/><stop offset=".5" stop-color="#18a058"/><stop offset="1" stop-color="#9dff7a"/></linearGradient>' +
-      '<filter id="soft"><feGaussianBlur stdDeviation="1.4"/></filter>';
-  }
-  $$(".chrome").forEach(function (el) {
-    el.innerHTML = el.dataset.shape === "rings" ? rings() : flower();
-  });
-
   if (reduce) return;
-
-  // Parallax: shapes drift with scroll and the mouse
-  var shapes = $$(".chrome").map(function (el) { return { el: el, speed: parseFloat(el.dataset.speed || 0) }; });
-  var mx = 0, my = 0, tx = 0, ty = 0;
-  window.addEventListener("pointermove", function (e) {
-    mx = e.clientX / window.innerWidth - 0.5; my = e.clientY / window.innerHeight - 0.5;
-  }, { passive: true });
-  (function loop() {
-    tx += (mx - tx) * 0.06; ty += (my - ty) * 0.06;
-    var sy = window.scrollY;
-    shapes.forEach(function (s) {
-      var off = s.el.parentElement.getBoundingClientRect().top;
-      s.el.style.transform = "translate3d(0," + (ty * 20 + off * s.speed * 0.1) + "px,0)";
-    });
-    requestAnimationFrame(loop);
-  })();
 
   // Magnetic pills
   $$(".pill").forEach(function (b) {
