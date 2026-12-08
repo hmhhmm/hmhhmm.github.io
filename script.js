@@ -51,12 +51,6 @@
 
   if (reduce) return;
 
-  // Cursor glow
-  var glow = $("#cursorGlow");
-  window.addEventListener("pointermove", function (e) {
-    glow.style.transform = "translate(" + (e.clientX - window.innerWidth / 2) + "px," + (e.clientY - window.innerHeight / 2) + "px)";
-  }, { passive: true });
-
   // 3D tilt on cards
   $$(".tilt").forEach(function (el) {
     el.addEventListener("pointermove", function (e) {
@@ -103,17 +97,17 @@
       if (p.x < 0 || p.x > innerWidth) p.vx *= -1;
       if (p.y < 0 || p.y > innerHeight) p.vy *= -1;
       ctx.beginPath(); ctx.arc(p.x, p.y, 1.6, 0, 6.283);
-      ctx.fillStyle = "rgba(34,211,238,.8)"; ctx.fill();
+      ctx.fillStyle = "rgba(217,161,91,.7)"; ctx.fill();
       for (var j = i + 1; j < pts.length; j++) {
         var q = pts[j], dx = p.x - q.x, dy = p.y - q.y, d = dx * dx + dy * dy;
         if (d < 18000) {
-          ctx.strokeStyle = "rgba(139,92,246," + (0.28 * (1 - d / 18000)) + ")";
+          ctx.strokeStyle = "rgba(217,161,91," + (0.2 * (1 - d / 18000)) + ")";
           ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
         }
       }
       var mx = p.x - mouse.x, my = p.y - mouse.y, md = mx * mx + my * my;
       if (md < 25000) {
-        ctx.strokeStyle = "rgba(244,114,182," + (0.5 * (1 - md / 25000)) + ")";
+        ctx.strokeStyle = "rgba(235,232,226," + (0.5 * (1 - md / 25000)) + ")";
         ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
       }
     }
