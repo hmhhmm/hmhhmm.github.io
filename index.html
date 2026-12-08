@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lau Hiap Meng | Portfolio</title>
+  <meta name="description" content="Portfolio of Lau Hiap Meng, Computer Science (Data Science) student at Universiti Malaya.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="#home" class="nav-logo">Lau Hiap Meng</a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-label" aria-label="Open menu"><span></span></label>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Home -->
+    <section id="home" class="hero">
+      <div class="container hero-inner">
+        <img src="profile.jpg" alt="Photo of Lau Hiap Meng" class="hero-photo">
+        <div class="hero-text">
+          <p class="hero-kicker">Computer Science (Data Science) student</p>
+          <h1>Lau Hiap Meng</h1>
+          <p class="hero-intro">
+            I am a Data Science student at Universiti Malaya who enjoys building AI systems that
+            solve practical problems, from multi-agent pipelines to offline tools for communities
+            with limited internet access.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">View projects</a>
+            <a href="#contact" class="btn btn-secondary">Get in touch</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Me -->
+    <section id="about" class="section">
+      <div class="container narrow">
+        <h2 class="section-title">About Me</h2>
+        <p>
+          I am a third-year Bachelor of Computer Science (Data Science) student at the Faculty of
+          Computer Science and Information Technology, Universiti Malaya. My main interests are
+          multi-agent AI systems, retrieval-augmented generation (RAG) and big data processing.
+        </p>
+        <p>
+          Outside of class, I take part in hackathons with my team, Team Gunners, where we build
+          working prototypes under tight deadlines. I have also worked on AI-related projects
+          during a part-time role at an AI startup and an IT internship at Etiqa Insurance &amp; Takaful.
+          I enjoy learning by building, and I am always looking for problems where data and AI can
+          make a real difference.
+        </p>
+      </div>
+    </section>
+
+    <!-- Technical Skills -->
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-grid">
+          <div class="card">
+            <h3>Programming Languages</h3>
+            <ul class="tags">
+              <li>Python</li><li>JavaScript</li><li>TypeScript</li><li>SQL</li><li>HTML &amp; CSS</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>AI and Machine Learning</h3>
+            <ul class="tags">
+              <li>LangGraph</li><li>RAG</li><li>YOLOv8</li><li>ChromaDB</li><li>Qdrant</li><li>Neo4j</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Big Data and Databases</h3>
+            <ul class="tags">
+              <li>Apache Hive</li><li>PySpark</li><li>Apache HBase</li><li>Hadoop</li><li>pandas</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Tools and Frameworks</h3>
+            <ul class="tags">
+              <li>Git &amp; GitHub</li><li>Docker</li><li>React</li><li>Node.js</li><li>Flask</li><li>Streamlit</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section">
+      <div class="container">
+        <h2 class="section-title">Projects</h2>
+        <div class="projects-grid">
+          <article class="card project">
+            <h3>Edge (EduNode)</h3>
+            <p class="project-meta">ASEAN AI Hackathon 2026</p>
+            <p>
+              An offline, solar-powered AI tutoring hub running on a Raspberry Pi 5, designed for
+              rural learners without reliable internet. It answers questions, translates between
+              languages and supports voice input and output, all on the device.
+            </p>
+            <ul class="tags small">
+              <li>Phi-3 Mini</li><li>ChromaDB</li><li>Whisper.cpp</li><li>Flask</li>
+            </ul>
+          </article>
+          <article class="card project">
+            <h3>Zync</h3>
+            <p class="project-meta">UM Hackathon 2026</p>
+            <p>
+              A GraphRAG decision-support system for rare-earth hydrometallurgy. It combines a
+              knowledge graph with vector search so engineers can ask questions and get answers
+              grounded in technical literature.
+            </p>
+            <ul class="tags small">
+              <li>Neo4j</li><li>Qdrant</li><li>GraphRAG</li><li>Python</li>
+            </ul>
+          </article>
+          <article class="card project">
+            <h3>VESPER</h3>
+            <p class="project-meta">Best AI Awards, Taipei</p>
+            <p>
+              A multi-agent system that helps classify semiconductor products under export-control
+              regulations. Separate agents handle retrieval, reasoning and checking before a final
+              classification is produced.
+            </p>
+            <ul class="tags small">
+              <li>LangGraph</li><li>Multi-agent</li><li>RAG</li>
+            </ul>
+          </article>
+          <article class="card project">
+            <h3>Metal Surface Defect Detection</h3>
+            <p class="project-meta">Final Year Project (in progress)</p>
+            <p>
+              A computer vision system that detects defects on steel surfaces for manufacturing
+              quality control, with a web app that generates a plain-language inspection report.
+            </p>
+            <ul class="tags small">
+              <li>YOLOv8</li><li>NEU-DET</li><li>Streamlit</li><li>LLM</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="section section-alt">
+      <div class="container narrow">
+        <h2 class="section-title">Education</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-date">2024 &ndash; 2028 (expected)</div>
+            <div class="timeline-body">
+              <h3>Bachelor of Computer Science (Data Science)</h3>
+              <p class="timeline-place">Universiti Malaya, Kuala Lumpur</p>
+              <p>Faculty of Computer Science and Information Technology. Current CGPA: 3.88.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container narrow center">
+        <h2 class="section-title">Contact</h2>
+        <p>I am open to internship opportunities, collaborations and conversations about AI and data.</p>
+        <ul class="contact-list">
+          <li><span>Email</span><a href="mailto:hiapmenglau@gmail.com">hiapmenglau@gmail.com</a></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/lau-hiap-meng/" target="_blank" rel="noopener">https://www.linkedin.com/in/lau-hiap-meng/</a></li>
+          <li><span>GitHub</span><a href="https://github.com/hmhhmm" target="_blank" rel="noopener">github.com/hmhhmm</a></li>
+          <li><span>Location</span>Kuala Lumpur, Malaysia</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Lau Hiap Meng. Hosted on GitHub Pages.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
