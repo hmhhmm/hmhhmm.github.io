@@ -59,8 +59,8 @@
     for (var i = 0; i < 12; i++) {
       p += '<g transform="rotate(' + (i * 30) + ')">' +
         '<ellipse cx="0" cy="-54" rx="17" ry="46" fill="url(#chrome)" stroke="url(#irid)" stroke-width="1.2"/>' +
-        '<ellipse cx="-5" cy="-62" rx="3.5" ry="26" fill="#fff" opacity=".6" filter="url(#soft)"/>' +
-        '<ellipse cx="7" cy="-40" rx="2.5" ry="14" fill="#9fe8ff" opacity=".35" filter="url(#soft)"/></g>';
+        '<ellipse cx="-5" cy="-62" rx="3.5" ry="26" fill="#bfffb0" opacity=".4" filter="url(#soft)"/>' +
+        '<ellipse cx="7" cy="-40" rx="2.5" ry="14" fill="#8dffb0" opacity=".25" filter="url(#soft)"/></g>';
     }
     return '<svg viewBox="-100 -100 200 200" aria-hidden="true"><defs>' + defs() + '</defs><g class="spin">' + p + '</g></svg>';
   }
@@ -77,9 +77,9 @@
   }
   var uid = 0;
   function defs() {
-    return '<linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#050505"/><stop offset=".25" stop-color="#9a9d9a"/><stop offset=".45" stop-color="#ffffff"/><stop offset=".65" stop-color="#4a4d4a"/><stop offset="1" stop-color="#0b0b0b"/></linearGradient>' +
-      '<linearGradient id="chromeR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9e9e9"/><stop offset=".3" stop-color="#2a2c2a"/><stop offset=".55" stop-color="#ffffff"/><stop offset=".8" stop-color="#3a3c3a"/><stop offset="1" stop-color="#cfcfcf"/></linearGradient>' +
-      '<linearGradient id="irid" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff6ec4"/><stop offset=".5" stop-color="#4fd8ff"/><stop offset="1" stop-color="#b6ff5a"/></linearGradient>' +
+    return '<linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#050805"/><stop offset=".28" stop-color="#1f3b1f"/><stop offset=".48" stop-color="#6fcf5f"/><stop offset=".68" stop-color="#16291a"/><stop offset="1" stop-color="#050805"/></linearGradient>' +
+      '<linearGradient id="chromeR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c8a42"/><stop offset=".3" stop-color="#0f1e11"/><stop offset=".55" stop-color="#7fe06c"/><stop offset=".8" stop-color="#14261a"/><stop offset="1" stop-color="#3f7a39"/></linearGradient>' +
+      '<linearGradient id="irid" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2bf20f"/><stop offset=".5" stop-color="#18a058"/><stop offset="1" stop-color="#9dff7a"/></linearGradient>' +
       '<filter id="soft"><feGaussianBlur stdDeviation="1.4"/></filter>';
   }
   $$(".chrome").forEach(function (el) {
