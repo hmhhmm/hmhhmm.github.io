@@ -49,13 +49,6 @@
 
   if (reduce) return;
 
-  // Grid highlight follows the cursor
-  var spot = $("#bgSpot");
-  window.addEventListener("pointermove", function (e) {
-    spot.style.setProperty("--mx", e.clientX + "px");
-    spot.style.setProperty("--my", e.clientY + "px");
-  }, { passive: true });
-
   // Magnetic pills
   $$(".pill").forEach(function (b) {
     b.addEventListener("pointermove", function (e) {
