@@ -49,22 +49,6 @@
   }, { threshold: 0.5 });
   $$("[data-count]").forEach(function (el) { co.observe(el); });
 
-  // Typing effect
-  var words = ["Multi-agent AI builder", "RAG and GraphRAG engineer", "Hackathon team leader", "Data Science student"];
-  var typed = $("#typed"), wi = 0, ci = 0, del = false;
-  if (reduce) {
-    typed.textContent = words[0];
-  } else {
-    (function type() {
-      var w = words[wi];
-      typed.textContent = w.slice(0, ci);
-      if (!del && ci === w.length) { del = true; return setTimeout(type, 1500); }
-      if (del && ci === 0) { del = false; wi = (wi + 1) % words.length; }
-      ci += del ? -1 : 1;
-      setTimeout(type, del ? 35 : 75);
-    })();
-  }
-
   if (reduce) return;
 
   // Cursor glow
