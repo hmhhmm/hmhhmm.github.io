@@ -4,22 +4,34 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lau Hiap Meng | Portfolio</title>
-  <meta name="description" content="Portfolio of Lau Hiap Meng, Computer Science (Data Science) student at Universiti Malaya.">
+  <meta name="description" content="Portfolio of Lau Hiap Meng, Computer Science (Data Science) student at Universiti Malaya building multi-agent AI and RAG systems.">
+  <meta name="theme-color" content="#070b1a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header class="site-header">
+  <div class="progress" id="progress"></div>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <header class="site-header" id="header">
     <nav class="nav container">
-      <a href="#home" class="nav-logo">Lau Hiap Meng</a>
+      <a href="#home" class="nav-logo">LHM<span>.</span></a>
       <input type="checkbox" id="nav-toggle" class="nav-toggle">
       <label for="nav-toggle" class="nav-toggle-label" aria-label="Open menu"><span></span></label>
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#awards">Awards</a></li>
+        <li><a href="#projects">Project</a></li>
         <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#contact">Contact</a></li>
+        <li><a href="Lau_Hiap_Meng_Resume.pdf" download class="nav-cta">Resume</a></li>
       </ul>
     </nav>
   </header>
@@ -29,169 +41,250 @@
     <!-- Home -->
     <section id="home" class="hero">
       <div class="container hero-inner">
-        <img src="profile.jpg" alt="Photo of Lau Hiap Meng" class="hero-photo">
         <div class="hero-text">
-          <p class="hero-kicker">Computer Science (Data Science) student</p>
-          <h1>Lau Hiap Meng</h1>
-          <p class="hero-intro">
-            I am a Data Science student at Universiti Malaya who enjoys building AI systems that
-            solve practical problems, from multi-agent pipelines to offline tools for communities
-            with limited internet access.
+          <p class="hero-kicker reveal"><span class="dot"></span> Open to opportunities</p>
+          <h1 class="reveal" style="--d:.1s">Hi, I am <span class="grad">Lau Hiap Meng</span></h1>
+          <p class="hero-type reveal" style="--d:.2s"><span id="typed"></span><span class="caret"></span></p>
+          <p class="hero-intro reveal" style="--d:.3s">
+            Year 3 Computer Science (Data Science) student at Universiti Malaya, building multi-agent
+            AI and RAG systems. 13 wins across international and national hackathons.
           </p>
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">View projects</a>
-            <a href="#contact" class="btn btn-secondary">Get in touch</a>
+          <div class="hero-actions reveal" style="--d:.4s">
+            <a href="Lau_Hiap_Meng_Resume.pdf" download class="btn btn-primary magnetic">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
+              Download Resume (PDF)
+            </a>
+            <a href="#awards" class="btn btn-secondary magnetic">See my wins</a>
+          </div>
+          <div class="hero-links reveal" style="--d:.5s">
+            <a href="https://github.com/hmhhmm" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/lau-hiap-meng/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="mailto:hiapmenglau@gmail.com">Email</a>
           </div>
         </div>
+        <div class="hero-photo-wrap reveal" style="--d:.25s">
+          <div class="photo-ring"></div>
+          <div class="photo-frame tilt">
+            <img src="profile.jpg" alt="Photo of Lau Hiap Meng" class="hero-photo">
+          </div>
+          <div class="float-chip c1">Multi-agent AI</div>
+          <div class="float-chip c2">RAG / GraphRAG</div>
+          <div class="float-chip c3">Hackathon Champion</div>
+        </div>
       </div>
+      <a href="#about" class="scroll-hint" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats container">
+      <div class="stat reveal"><b data-count="13">0</b><span>Hackathon wins</span></div>
+      <div class="stat reveal" style="--d:.1s"><b data-count="2">0</b><span>Champion titles</span></div>
+      <div class="stat reveal" style="--d:.2s"><b data-count="7">0</b><span>Runner-up placements</span></div>
+      <div class="stat reveal" style="--d:.3s"><b data-count="3.88" data-dec="2">0</b><span>GPA out of 4.00</span></div>
     </section>
 
     <!-- About Me -->
     <section id="about" class="section">
-      <div class="container narrow">
-        <h2 class="section-title">About Me</h2>
-        <p>
-          I am a third-year Bachelor of Computer Science (Data Science) student at the Faculty of
-          Computer Science and Information Technology, Universiti Malaya. My main interests are
-          multi-agent AI systems, retrieval-augmented generation (RAG) and big data processing.
-        </p>
-        <p>
-          Outside of class, I take part in hackathons with my team, Team Gunners, where we build
-          working prototypes under tight deadlines. I have also worked on AI-related projects
-          during a part-time role at an AI startup and an IT internship at Etiqa Insurance &amp; Takaful.
-          I enjoy learning by building, and I am always looking for problems where data and AI can
-          make a real difference.
-        </p>
-      </div>
-    </section>
-
-    <!-- Technical Skills -->
-    <section id="skills" class="section section-alt">
       <div class="container">
-        <h2 class="section-title">Technical Skills</h2>
-        <div class="skills-grid">
-          <div class="card">
-            <h3>Programming Languages</h3>
-            <ul class="tags">
-              <li>Python</li><li>JavaScript</li><li>TypeScript</li><li>SQL</li><li>HTML &amp; CSS</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3>AI and Machine Learning</h3>
-            <ul class="tags">
-              <li>LangGraph</li><li>RAG</li><li>YOLOv8</li><li>ChromaDB</li><li>Qdrant</li><li>Neo4j</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3>Big Data and Databases</h3>
-            <ul class="tags">
-              <li>Apache Hive</li><li>PySpark</li><li>Apache HBase</li><li>Hadoop</li><li>pandas</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3>Tools and Frameworks</h3>
-            <ul class="tags">
-              <li>Git &amp; GitHub</li><li>Docker</li><li>React</li><li>Node.js</li><li>Flask</li><li>Streamlit</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects -->
-    <section id="projects" class="section">
-      <div class="container">
-        <h2 class="section-title">Projects</h2>
-        <div class="projects-grid">
-          <article class="card project">
-            <h3>Edge (EduNode)</h3>
-            <p class="project-meta">ASEAN AI Hackathon 2026</p>
+        <h2 class="section-title reveal"><span>01</span> About Me</h2>
+        <div class="about-grid">
+          <div class="reveal">
             <p>
-              An offline, solar-powered AI tutoring hub running on a Raspberry Pi 5, designed for
-              rural learners without reliable internet. It answers questions, translates between
-              languages and supports voice input and output, all on the device.
+              I am a Year 3 Bachelor of Computer Science (Data Science) student at Universiti Malaya,
+              based in Kuala Lumpur, Malaysia. I build multi-agent AI and retrieval-augmented
+              generation (RAG) systems.
             </p>
-            <ul class="tags small">
-              <li>Phi-3 Mini</li><li>ChromaDB</li><li>Whisper.cpp</li><li>Flask</li>
-            </ul>
-          </article>
-          <article class="card project">
-            <h3>Zync</h3>
-            <p class="project-meta">UM Hackathon 2026</p>
             <p>
-              A GraphRAG decision-support system for rare-earth hydrometallurgy. It combines a
-              knowledge graph with vector search so engineers can ask questions and get answers
-              grounded in technical literature.
+              I lead my teams as Group Leader and have turned hackathon ideas into working products in
+              finance, telecom, education and geological exploration, taking 13 wins across
+              international and national competitions.
             </p>
-            <ul class="tags small">
-              <li>Neo4j</li><li>Qdrant</li><li>GraphRAG</li><li>Python</li>
-            </ul>
-          </article>
-          <article class="card project">
-            <h3>VESPER</h3>
-            <p class="project-meta">Best AI Awards, Taipei</p>
-            <p>
-              A multi-agent system that helps classify semiconductor products under export-control
-              regulations. Separate agents handle retrieval, reasoning and checking before a final
-              classification is produced.
-            </p>
-            <ul class="tags small">
-              <li>LangGraph</li><li>Multi-agent</li><li>RAG</li>
-            </ul>
-          </article>
-          <article class="card project">
-            <h3>Metal Surface Defect Detection</h3>
-            <p class="project-meta">Final Year Project (in progress)</p>
-            <p>
-              A computer vision system that detects defects on steel surfaces for manufacturing
-              quality control, with a web app that generates a plain-language inspection report.
-            </p>
-            <ul class="tags small">
-              <li>YOLOv8</li><li>NEU-DET</li><li>Streamlit</li><li>LLM</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Education -->
-    <section id="education" class="section section-alt">
-      <div class="container narrow">
-        <h2 class="section-title">Education</h2>
-        <div class="timeline">
-          <div class="timeline-item">
-            <div class="timeline-date">2024 &ndash; 2028 (expected)</div>
-            <div class="timeline-body">
-              <h3>Bachelor of Computer Science (Data Science)</h3>
-              <p class="timeline-place">Universiti Malaya, Kuala Lumpur</p>
-              <p>Faculty of Computer Science and Information Technology. Current CGPA: 3.88.</p>
+          </div>
+          <div class="about-cards">
+            <div class="glass reveal tilt" style="--d:.1s">
+              <h3>Problem-Solving &amp; Collaboration</h3>
+              <p>Migrated the RIRT risk module at Etiqa; built AI solutions in finance, telecom, education and geological exploration.</p>
+            </div>
+            <div class="glass reveal tilt" style="--d:.2s">
+              <h3>Leadership &amp; Teamwork</h3>
+              <p>Led teams as Group Leader to 13 hackathon wins, including 2 Champion titles and 7 Runner-Up placements.</p>
+            </div>
+            <div class="glass reveal tilt" style="--d:.3s">
+              <h3>Time Management &amp; Adaptability</h3>
+              <p>Delivered 3 hackathon builds and wins in 2 months (Dec 2025 to Jan 2026) while working part-time at Tesserac AI and holding a 3.88/4.00 GPA.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Experience -->
+    <section id="experience" class="section">
+      <div class="container">
+        <h2 class="section-title reveal"><span>02</span> Professional Experience</h2>
+        <div class="timeline">
+          <article class="tl-item reveal">
+            <div class="tl-dot"></div>
+            <div class="glass tilt">
+              <div class="tl-head"><h3>IT Intern</h3><time>Aug 2026 - Sep 2026</time></div>
+              <p class="tl-org">Etiqa Insurance &amp; Takaful (Maybank Group)</p>
+              <ul>
+                <li>Migrated the RIRT risk module of the legacy .NET 8 ConnecTiQa business service to a new architecture: read the old code, rebuilt it, tested it and fixed bugs.</li>
+                <li>Deployed the migrated module to the SIT (system integration testing) environment.</li>
+              </ul>
+              <div class="tags"><span>.NET 8</span><span>Migration</span><span>SIT</span></div>
+            </div>
+          </article>
+          <article class="tl-item reveal" style="--d:.1s">
+            <div class="tl-dot"></div>
+            <div class="glass tilt">
+              <div class="tl-head"><h3>AI Developer (Part-Time)</h3><time>Nov 2025 - Jan 2026</time></div>
+              <p class="tl-org">Tesserac AI | AI Startup</p>
+              <ul>
+                <li>Worked on 3 features of an AI accounting product (validation, reconciliation and AI matching), including validating invoices imported from Xero.</li>
+              </ul>
+              <div class="tags"><span>AI matching</span><span>Reconciliation</span><span>Xero</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hackathon Awards -->
+    <section id="awards" class="section">
+      <div class="container">
+        <h2 class="section-title reveal"><span>03</span> Hackathon Awards</h2>
+        <div class="cards">
+          <article class="card glass tilt reveal">
+            <div class="badge gold">Champion</div>
+            <h3>Guangxi AI + Non-ferrous &amp; Critical Metals Industry Innovation Competition</h3>
+            <p class="meta">Oct 2026 | Champion, Malaysia Region | 1st Runner-Up, International Final (RMB 10,000) | Group Leader</p>
+            <p>Built DeepOre-Graph, an AI geological exploration system.</p>
+          </article>
+          <article class="card glass tilt reveal" style="--d:.1s">
+            <div class="badge silver">1st Runner-Up</div>
+            <h3>ASEAN AI Hackathon 2026 (Da Nang, Vietnam)</h3>
+            <p class="meta">Aug 2026 | 1st Runner-Up (USD 1,000) | Group Leader</p>
+            <p>Built an offline, solar-powered AI tutoring hub for rural ASEAN learners.</p>
+          </article>
+          <article class="card glass tilt reveal" style="--d:.2s">
+            <div class="badge silver">1st Runner-Up</div>
+            <h3>China Mobile Wutong Cup</h3>
+            <p class="meta">Jan 2026 | 1st Runner-Up, International Region (HKD 10,000) | Group Leader</p>
+            <p>Built Bauhinia Link, a deterministic AI terminal to automate and secure cross-border telecom onboarding.</p>
+          </article>
+          <article class="card glass tilt reveal">
+            <div class="badge gold">Champion</div>
+            <h3>Cursor Hackathon, Ryt Bank Track</h3>
+            <p class="meta">Dec 2025 | Champion (MYR 5,000) | Group Leader</p>
+            <p>Built Cypher, a multi-agent AI pipeline that turns SEC filings into structured reports and audio Bull-vs-Bear debates.</p>
+          </article>
+          <article class="card glass tilt reveal" style="--d:.1s">
+            <div class="badge silver">1st Runner-Up</div>
+            <h3>UM Datathon</h3>
+            <p class="meta">Dec 2025 | 1st Runner-Up (MYR 2,000) | Group Leader</p>
+            <p>Designed an interactive Power BI dashboard to extract actionable business insights.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project -->
+    <section id="projects" class="section">
+      <div class="container">
+        <h2 class="section-title reveal"><span>04</span> Project</h2>
+        <article class="glass project tilt reveal">
+          <div class="project-head">
+            <h3>Automated Metal Surface Defect Detection</h3>
+            <span class="pill">Final Year Project | In progress</span>
+          </div>
+          <p>YOLOv8 fine-tuned on the 6-class NEU-DET dataset, with a Streamlit dashboard and LLM-generated plain-language defect reports.</p>
+          <div class="tags"><span>YOLOv8</span><span>NEU-DET</span><span>Streamlit</span><span>LLM reports</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="section">
+      <div class="container">
+        <h2 class="section-title reveal"><span>05</span> Technical Skills</h2>
+        <div class="skills">
+          <div class="skill-group glass reveal">
+            <h3>Programming</h3>
+            <ul class="chips"><li>Python</li><li>Java</li><li>JavaScript</li><li>SQL</li></ul>
+          </div>
+          <div class="skill-group glass reveal" style="--d:.05s">
+            <h3>AI &amp; LLM</h3>
+            <ul class="chips"><li>LangGraph multi-agent systems</li><li>RAG / GraphRAG</li><li>YOLOv8</li></ul>
+          </div>
+          <div class="skill-group glass reveal" style="--d:.1s">
+            <h3>Data &amp; Databases</h3>
+            <ul class="chips"><li>Pandas</li><li>NumPy</li><li>Power BI</li><li>MySQL</li><li>Neo4j</li><li>ChromaDB</li></ul>
+          </div>
+          <div class="skill-group glass reveal" style="--d:.15s">
+            <h3>Frameworks</h3>
+            <ul class="chips"><li>React</li><li>Node.js</li><li>Flask</li><li>Streamlit</li><li>Flutter</li><li>.NET 8</li></ul>
+          </div>
+          <div class="skill-group glass reveal" style="--d:.2s">
+            <h3>Cloud &amp; Tools</h3>
+            <ul class="chips"><li>AWS</li><li>Oracle Cloud</li><li>Git/GitHub</li><li>Figma</li></ul>
+          </div>
+          <div class="skill-group glass reveal" style="--d:.25s">
+            <h3>Languages</h3>
+            <ul class="chips"><li>English</li><li>Chinese</li><li>Malay</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="section">
+      <div class="container">
+        <h2 class="section-title reveal"><span>06</span> Education &amp; Certifications</h2>
+        <div class="edu-grid">
+          <article class="glass tilt reveal">
+            <div class="tl-head"><h3>Universiti Malaya, Malaysia</h3><time>Expected Dec 2028</time></div>
+            <p class="tl-org">Bachelor of Computer Science (Data Science), Year 3</p>
+            <ul><li>A-Level: 1A*, 2A | SPM: 4A+, 6A</li></ul>
+          </article>
+          <article class="glass tilt reveal" style="--d:.1s">
+            <h3>Certifications</h3>
+            <ul>
+              <li>AWS Cloud Quest: Generative AI Practitioner (Amazon Web Services)</li>
+              <li>Oracle Cloud Infrastructure 2025 Certified Data Science Professional</li>
+              <li>Entrepreneurship Workshop Certificate (ThinkX Global)</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Contact -->
     <section id="contact" class="section">
-      <div class="container narrow center">
-        <h2 class="section-title">Contact</h2>
-        <p>I am open to internship opportunities, collaborations and conversations about AI and data.</p>
-        <ul class="contact-list">
-          <li><span>Email</span><a href="mailto:hiapmenglau@gmail.com">hiapmenglau@gmail.com</a></li>
-          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/lau-hiap-meng/" target="_blank" rel="noopener">https://www.linkedin.com/in/lau-hiap-meng/</a></li>
-          <li><span>GitHub</span><a href="https://github.com/hmhhmm" target="_blank" rel="noopener">github.com/hmhhmm</a></li>
-          <li><span>Location</span>Kuala Lumpur, Malaysia</li>
-        </ul>
+      <div class="container narrow">
+        <h2 class="section-title reveal"><span>07</span> Contact Information</h2>
+        <div class="glass contact reveal">
+          <p>Let us build something together. Reach me through any of these.</p>
+          <ul class="contact-list">
+            <li><span>Email</span><a href="mailto:hiapmenglau@gmail.com">hiapmenglau@gmail.com</a></li>
+            <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/lau-hiap-meng/" target="_blank" rel="noopener">linkedin.com/in/lau-hiap-meng</a></li>
+            <li><span>GitHub</span><a href="https://github.com/hmhhmm" target="_blank" rel="noopener">github.com/hmhhmm</a></li>
+            <li><span>Location</span>Kuala Lumpur, Malaysia</li>
+          </ul>
+          <a href="Lau_Hiap_Meng_Resume.pdf" download class="btn btn-primary magnetic">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg>
+            Download Resume (PDF)
+          </a>
+        </div>
       </div>
     </section>
 
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p>&copy; 2026 Lau Hiap Meng. Hosted on GitHub Pages.</p>
-    </div>
+    <p>&copy; <span id="year">2026</span> Lau Hiap Meng. Hosted on GitHub Pages.</p>
   </footer>
 
+  <script src="script.js"></script>
 </body>
 </html>
