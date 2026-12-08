@@ -5,24 +5,28 @@
 
   $("#year").textContent = new Date().getFullYear();
 
-  // Scroll progress, header state, active link
-  var header = $("#header"), bar = $("#progress");
-  var links = $$(".nav-links a[href^='#']");
-  var sections = links.map(function (a) { return $(a.getAttribute("href")); });
-  function onScroll() {
-    var h = document.documentElement;
-    var max = h.scrollHeight - h.clientHeight;
-    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
-    header.classList.toggle("scrolled", h.scrollTop > 20);
-    var y = h.scrollTop + 120, cur = -1;
-    sections.forEach(function (s, i) { if (s && s.offsetTop <= y) cur = i; });
-    links.forEach(function (a, i) { a.classList.toggle("active", i === cur); });
-  }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  // Live clock (Kuala Lumpur)
+  var clock = $("#clock");
+  var fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kuala_Lumpur", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+  function tick() { clock.textContent = fmt.format(new Date()).replace(/:/g, " : "); }
+  tick(); setInterval(tick, 1000);
 
-  // Close mobile menu after tapping a link
-  links.forEach(function (a) { a.addEventListener("click", function () { $("#nav-toggle").checked = false; }); });
+  // Menu overlay
+  var btn = $("#menuBtn");
+  function setMenu(open) {
+    document.body.classList.toggle("menu-open", open);
+    btn.setAttribute("aria-expanded", open);
+  }
+  btn.addEventListener("click", function () { setMenu(!document.body.classList.contains("menu-open")); });
+  $$("#menu a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+
+  // Scroll progress
+  var bar = $("#progress");
+  window.addEventListener("scroll", function () {
+    var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+  }, { passive: true });
 
   // Reveal on scroll
   var io = new IntersectionObserver(function (entries) {
@@ -40,77 +44,72 @@
       var el = e.target, end = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0);
       if (reduce) { el.textContent = end.toFixed(dec); return; }
       var t0 = performance.now(), dur = 1600;
-      (function tick(t) {
+      (function step(t) {
         var p = Math.min((t - t0) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
         el.textContent = (end * eased).toFixed(dec);
-        if (p < 1) requestAnimationFrame(tick);
+        if (p < 1) requestAnimationFrame(step);
       })(t0);
     });
   }, { threshold: 0.5 });
   $$("[data-count]").forEach(function (el) { co.observe(el); });
 
-  if (reduce) return;
-
-  // 3D tilt on cards
-  $$(".tilt").forEach(function (el) {
-    el.addEventListener("pointermove", function (e) {
-      if (e.pointerType === "touch") return;
-      var r = el.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      el.style.transition = "transform .08s";
-      el.style.transform = "perspective(800px) rotateX(" + (-y * 7) + "deg) rotateY(" + (x * 9) + "deg) translateY(-4px)";
-    });
-    el.addEventListener("pointerleave", function () {
-      el.style.transition = "transform .5s";
-      el.style.transform = "";
-    });
+  // Chrome 3D shapes drawn as SVG
+  function flower() {
+    var p = "";
+    for (var i = 0; i < 12; i++) {
+      p += '<g transform="rotate(' + (i * 30) + ')">' +
+        '<ellipse cx="0" cy="-54" rx="17" ry="46" fill="url(#chrome)" stroke="url(#irid)" stroke-width="1.2"/>' +
+        '<ellipse cx="-5" cy="-62" rx="3.5" ry="26" fill="#fff" opacity=".6" filter="url(#soft)"/>' +
+        '<ellipse cx="7" cy="-40" rx="2.5" ry="14" fill="#9fe8ff" opacity=".35" filter="url(#soft)"/></g>';
+    }
+    return '<svg viewBox="-100 -100 200 200" aria-hidden="true"><defs>' + defs() + '</defs><g class="spin">' + p + '</g></svg>';
+  }
+  function rings() {
+    var p = "";
+    for (var i = 0; i < 3; i++) {
+      var y = (i - 1) * 24;
+      p += '<g transform="translate(0 ' + y + ')">' +
+        '<ellipse cx="0" cy="0" rx="62" ry="40" fill="none" stroke="url(#chromeR)" stroke-width="15"/>' +
+        '<ellipse cx="0" cy="0" rx="62" ry="40" fill="none" stroke="url(#irid)" stroke-width="2" opacity=".8"/>' +
+        '<ellipse cx="-20" cy="-30" rx="26" ry="3.5" fill="#fff" opacity=".6" filter="url(#soft)"/></g>';
+    }
+    return '<svg viewBox="-100 -100 200 200" aria-hidden="true"><defs>' + defs() + '</defs><g transform="rotate(-24)"><g class="spin">' + p + '</g></g></svg>';
+  }
+  var uid = 0;
+  function defs() {
+    return '<linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#050505"/><stop offset=".25" stop-color="#9a9d9a"/><stop offset=".45" stop-color="#ffffff"/><stop offset=".65" stop-color="#4a4d4a"/><stop offset="1" stop-color="#0b0b0b"/></linearGradient>' +
+      '<linearGradient id="chromeR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9e9e9"/><stop offset=".3" stop-color="#2a2c2a"/><stop offset=".55" stop-color="#ffffff"/><stop offset=".8" stop-color="#3a3c3a"/><stop offset="1" stop-color="#cfcfcf"/></linearGradient>' +
+      '<linearGradient id="irid" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff6ec4"/><stop offset=".5" stop-color="#4fd8ff"/><stop offset="1" stop-color="#b6ff5a"/></linearGradient>' +
+      '<filter id="soft"><feGaussianBlur stdDeviation="1.4"/></filter>';
+  }
+  $$(".chrome").forEach(function (el) {
+    el.innerHTML = el.dataset.shape === "rings" ? rings() : flower();
   });
 
-  // Magnetic buttons
-  $$(".magnetic").forEach(function (b) {
+  if (reduce) return;
+
+  // Parallax: shapes drift with scroll and the mouse
+  var shapes = $$(".chrome").map(function (el) { return { el: el, speed: parseFloat(el.dataset.speed || 0) }; });
+  var mx = 0, my = 0, tx = 0, ty = 0;
+  window.addEventListener("pointermove", function (e) {
+    mx = e.clientX / window.innerWidth - 0.5; my = e.clientY / window.innerHeight - 0.5;
+  }, { passive: true });
+  (function loop() {
+    tx += (mx - tx) * 0.06; ty += (my - ty) * 0.06;
+    var sy = window.scrollY;
+    shapes.forEach(function (s) {
+      var off = s.el.parentElement.getBoundingClientRect().top;
+      s.el.style.transform = "translate3d(" + (tx * 40 * (s.speed > 0 ? 1 : -1)) + "px," + (ty * 30 + off * s.speed * 0.12) + "px,0)";
+    });
+    requestAnimationFrame(loop);
+  })();
+
+  // Magnetic pills
+  $$(".pill").forEach(function (b) {
     b.addEventListener("pointermove", function (e) {
       var r = b.getBoundingClientRect();
-      b.style.transform = "translate(" + ((e.clientX - r.left - r.width / 2) * 0.15) + "px," + ((e.clientY - r.top - r.height / 2) * 0.25) + "px)";
+      b.style.transform = "translate(" + ((e.clientX - r.left - r.width / 2) * 0.15) + "px," + ((e.clientY - r.top - r.height / 2) * 0.3) + "px)";
     });
     b.addEventListener("pointerleave", function () { b.style.transform = ""; });
   });
-
-  // Particle network background
-  var cv = $("#bg"), ctx = cv.getContext("2d"), pts = [], W, H, mouse = { x: -999, y: -999 };
-  function resize() {
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr;
-    cv.style.width = innerWidth + "px"; cv.style.height = innerHeight + "px";
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var n = Math.min(90, Math.floor(innerWidth * innerHeight / 17000));
-    pts = [];
-    for (var i = 0; i < n; i++) pts.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, vx: (Math.random() - .5) * .4, vy: (Math.random() - .5) * .4 });
-  }
-  window.addEventListener("resize", resize);
-  window.addEventListener("pointermove", function (e) { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
-  resize();
-  (function draw() {
-    ctx.clearRect(0, 0, innerWidth, innerHeight);
-    for (var i = 0; i < pts.length; i++) {
-      var p = pts[i];
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < 0 || p.x > innerWidth) p.vx *= -1;
-      if (p.y < 0 || p.y > innerHeight) p.vy *= -1;
-      ctx.beginPath(); ctx.arc(p.x, p.y, 1.6, 0, 6.283);
-      ctx.fillStyle = "rgba(217,161,91,.7)"; ctx.fill();
-      for (var j = i + 1; j < pts.length; j++) {
-        var q = pts[j], dx = p.x - q.x, dy = p.y - q.y, d = dx * dx + dy * dy;
-        if (d < 18000) {
-          ctx.strokeStyle = "rgba(217,161,91," + (0.2 * (1 - d / 18000)) + ")";
-          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
-        }
-      }
-      var mx = p.x - mouse.x, my = p.y - mouse.y, md = mx * mx + my * my;
-      if (md < 25000) {
-        ctx.strokeStyle = "rgba(235,232,226," + (0.5 * (1 - md / 25000)) + ")";
-        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
-      }
-    }
-    requestAnimationFrame(draw);
-  })();
 })();
